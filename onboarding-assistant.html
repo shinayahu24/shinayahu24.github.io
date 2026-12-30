@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DubHacks Onboarding Assistant | Shinaya Hu</title>
+<meta name="description" content="A chatbot Shinaya Hu is building to help new DubHacks members get started. In progress.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts-v2.css">
+<link rel="stylesheet" href="styles-v121.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="page-v7.js"></script>
+</head>
+<body>
+
+<nav class="ld-menu hush" aria-label="Main">
+  <div class="ld-bar">
+    <a href="index.html"><span>Home</span></a>
+    <a href="projects.html" aria-current="page"><span>Projects</span></a>
+    <a href="experience.html"><span>Experience</span></a>
+    <a href="resume.html"><span>Resume</span></a>
+    <a href="about.html"><span>About</span></a>
+    <a href="contact.html"><span>Contact</span></a>
+  </div>
+  <button type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M9.2 9.2h.01"/><path d="M14.8 9.2h.01"/><path d="M14.8 14.8h.01"/><path d="M9.2 14.8h.01"/></g></svg></button>
+</nav>
+
+<a class="file" href="projects.html" aria-label="Close DubHacks Onboarding Assistant and go back to Projects" title="Back to Projects"><span>DubHacks Onboarding Assistant</span><b class="x"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></b><i></i><i></i><i></i><i></i></a>
+
+<main>
+  <h1>DubHacks Onboarding Assistant</h1>
+  <p class="soft">Personal project, in progress</p>
+
+  <figure class="shot">
+    <picture><source media="(max-width: 600px)" srcset="photos/dub-e/team-phone.webp" width="1056" height="888"><img src="photos/dub-e/team.webp" width="1512" height="912" alt="The first screen. Dub-E, a smiling pink laptop, asks which team you are on. Marketing and Logistics are open. Tech, Design, and Sponsorship say coming soon."></picture>
+    <figcaption>Meet Dub-E! These are mockups with sample content.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Problem</h2>
+    <p>When I joined DubHacks Marketing, nobody from the year before was still on the team. I had to dig through old Notion pages and figure out my responsibilities and timelines on my own.</p>
+    <p>Feedback from past directors showed I wasn’t the only one. New members weren’t always sure what their team does, where to find things, or what to do first.</p>
+  </section>
+
+  <section>
+    <h2>What I learned first</h2>
+    <p>Before building anything, I tried asking Notion AI the questions a new member might have. AI can find a page, but a page doesn’t always tell you what to do next. That’s why this starts with a guided introduction, not an empty chat box.</p>
+    <p>Then I wrote the product requirements: who it’s for, what it needs to do, and what it should never do.</p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <p>Dub-E asks new members which team they’re on, then goes through a short introduction with them, one step at a time.</p>
+    <figure class="shot">
+    <picture><source media="(max-width: 600px)" srcset="photos/dub-e/step-phone.webp" width="1200" height="890"><img src="photos/dub-e/step.webp" width="1512" height="912" loading="lazy" alt="Step 1 of 7. The title says Welcome to DubHacks, with a short introduction and buttons for next and back."></picture>
+  </figure>
+    <p class="then">They can ask questions along the way, and open “Where this comes from” to check the sources behind an answer.</p>
+    <figure class="shot">
+    <picture><source media="(max-width: 600px)" srcset="photos/dub-e/ask-phone.webp" width="900" height="1957"><img class="tall" src="photos/dub-e/ask.webp" width="1512" height="912" loading="lazy" alt="Someone asks, who do I ask for help? Dub-E says to start with your team lead, and lists the two guides the answer came from."></picture>
+  </figure>
+  </section>
+
+  <section>
+    <h2>Decisions so far</h2>
+    <p>I started with Marketing only, because one team done well is more useful than five half-finished ones.</p>
+    <p>Every new member sees the same approved introduction. The AI only answers questions or explains a step again, so nobody gets a different version of the basics.</p>
+  </section>
+
+  <section>
+    <h2>Privacy and data access</h2>
+    <p>Everything is left out by default. I review and approve each document before Dub-E can use it, and restricted files stay outside the app completely. Plans that aren’t confirmed stay out too.</p>
+    <p>Chats aren’t saved, because that would mean storing who asked what. I also chose a paid AI service over a free one that might use our data to improve its products.</p>
+  </section>
+
+  <section>
+    <h2>Testing</h2>
+    <p>Before I built the chatbot, I wrote 20 test questions, the answers I expected, and what would count as a failure. The Marketing version got all 20 right in three rounds. I graded those myself, so the real test is putting it in front of people.</p>
+    <p>Trying it out also showed me what to fix. The first introduction felt robotic, so I rewrote it. The chatbot also told someone who had finished onboarding that they hadn’t started, so now it knows which steps are done.</p>
+  </section>
+
+  <section>
+    <h2>Where it stands</h2>
+    <p>The Marketing version works. I’m adding Logistics now, then Tech, Design, and Sponsorship. In January, I plan to test it with 5 to 8 DubHacks members and compare it with searching Notion. I’ll share what I learn here.</p>
+  </section>
+</main>
+
+<script src="menu-v5.js"></script>
+<script src="enter-v1.js"></script>
+<script src="file-v1.js"></script>
+</body>
+</html>
