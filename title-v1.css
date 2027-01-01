@@ -1,0 +1,5 @@
+/* Project pages: the project's name is Lora, the same as on its card. On the case study, section headings stay Lora
+   and the small subheadings under them use the font of my name on the front page */
+body:not([class]) main h1, .case h1 { font-family: var(--serif); font-size: 44px; font-weight: 550; letter-spacing: -0.035em; line-height: 1.16; }
+.case section h3, .case section h3.sub, .case section div h3.sub { font-family: var(--head); font-weight: 550; letter-spacing: -0.012em; }
+@media (max-width: 760px) { body:not([class]) main h1, .case h1 { font-size: 35px; } }
