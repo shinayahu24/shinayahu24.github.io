@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DubHacks Onboarding Assistant | Shinaya Hu</title>
-<meta name="description" content="A chatbot Shinaya Hu is building to help new DubHacks members get started. In progress.">
+<meta name="description" content="A case study by Shinaya Hu about Dub-E, an AI assistant that helps new DubHacks members get started.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="fonts-v2.css">
 <link rel="stylesheet" href="styles-v121.css">
+<link rel="stylesheet" href="case-v8.css">
+<link rel="stylesheet" href="project-v3.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="page-v7.js"></script>
 </head>
@@ -27,65 +29,200 @@
 
 <a class="file" href="projects.html" aria-label="Close DubHacks Onboarding Assistant and go back to Projects" title="Back to Projects"><span>DubHacks Onboarding Assistant</span><b class="x"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></b><i></i><i></i><i></i><i></i></a>
 
-<main>
+<nav class="toc" aria-label="On this page">
+  <a href="#problem">Problem</a>
+  <a href="#research">Research</a>
+  <a href="#solution">Solution</a>
+  <a href="#impact">Impact</a>
+  <a href="#learnings">Learnings</a>
+</nav>
+
+<main class="case">
   <h1>DubHacks Onboarding Assistant</h1>
-  <p class="soft">Personal project, in progress</p>
+  <p class="soft">Dub-E: helping new DubHacks members get started</p>
 
-  <figure class="shot">
-    <picture><source media="(max-width: 600px)" srcset="dub-e-team-phone.webp" width="1056" height="888"><img src="dub-e-team.webp" width="1512" height="912" alt="The first screen. Dub-E, a smiling pink laptop, asks which team you are on. Marketing and Logistics are open. Tech, Design, and Sponsorship say coming soon."></picture>
-    <figcaption>Meet Dub-E! These are mockups with sample content.</figcaption>
-  </figure>
+  <button type="button" class="dube" aria-label="Dub-E, a smiling paper laptop with a pink frame, says: Hi, I’m Dub-E! Press for a wave.">
+    <svg viewBox="0 0 660 330" aria-hidden="true">
+      <ellipse class="ground" cx="329" cy="308" rx="312" ry="13" fill="#f3e6ed"/>
+      <g class="hop">
+        <g class="arm left"><polygon points="70,196 40,120 58,112 88,190" fill="#2B0F1E"/><polygon points="26,92 62,82 74,114 40,128" fill="#FFC83D"/></g>
+        <g class="arm right"><g class="wave"><polygon points="566,190 604,128 620,138 584,200" fill="#2B0F1E"/><polygon points="598,96 636,104 628,142 592,132" fill="#FFC83D"/></g></g>
+        <g class="lid">
+          <polygon points="118,22 524,6 540,236 108,246" fill="#F63690"/><polygon points="144,48 500,34 512,210 136,220" fill="#2B0F1E"/>
+          <g class="look"><g class="open"><g class="blink"><polygon points="240,92 268,90 270,132 242,133" fill="#fff"/><polygon points="372,86 400,84 403,128 374,129" fill="#fff"/></g></g></g>
+          <g class="grin"><polygon points="262,152 284,150 296,170 352,167 364,146 386,145 364,190 284,194" fill="#FFC83D"/></g>
+        </g>
+        <polygon points="52,250 594,236 636,296 22,310" fill="#FFC2DD"/><polygon points="262,262 384,258 392,288 256,292" fill="#F08DBB"/>
+      </g>
+    </svg>
+    <span class="hello">Hi, I’m Dub-E!</span>
+  </button>
 
-  <section>
-    <h2>Problem</h2>
-    <p>When I joined DubHacks Marketing, nobody from the year before was still on the team. I had to dig through old Notion pages and figure out my responsibilities and timelines on my own.</p>
-    <p>Feedback from past directors showed I wasn’t the only one. New members weren’t always sure what their team does, where to find things, or what to do first.</p>
+  <p class="intro">I designed an AI assistant that walks new members through onboarding, checks what they learned, and then answers their questions using only approved documents.</p>
+
+  <dl class="facts">
+    <div><dt>My role</dt><dd>I led the project: research, requirements, scope, and product and design decisions. I also approved the content and graded the answers. I used Claude as a development partner to write the code and draft content and test questions.</dd></div>
+    <div><dt>Problem</dt><dd>New DubHacks members often have to work out their job as they go.</dd></div>
+    <div><dt>Status</dt><dd>It works for two teams today. User testing planned for January 2027.</dd></div>
+  </dl>
+
+  <section id="problem">
+    <p class="kick">The problem</p>
+    <h2>Learning the job as you go</h2>
+    <p>When I joined Marketing, nobody from the previous team was still on it. We had one onboarding document, and the rest was spread across old Notion pages, Slack messages, and sent emails. I searched all three to learn what to do, and some tasks only came up when a director mentioned them. I went on to lead that team, and I’m now an Executive Director.</p>
+    <h3 class="sub">Who experiences this</h3>
+    <p>Mainly students who just joined one of the five teams that run DubHacks, a hackathon at the University of Washington. It also affects the directors who guide them, since a director may never have worked on that team.</p>
+    <h3 class="sub">Why it matters</h3>
+    <p>New members start slowly and can feel behind, and directors answer the same basic questions again and again. When something isn’t written down, it leaves with the person who knew it, so the next team has to learn it all over again.</p>
   </section>
 
-  <section>
-    <h2>What I learned first</h2>
-    <p>Before building anything, I tried asking Notion AI the questions a new member might have. AI can find a page, but a page doesn’t always tell you what to do next. That’s why this starts with a guided introduction, not an empty chat box.</p>
-    <p>Then I wrote the product requirements: who it’s for, what it needs to do, and what it should never do.</p>
+  <section id="research">
+    <p class="kick">Research and discovery</p>
+    <h2>Hard to find, or never written down</h2>
+    <p>I wanted to know whether this was only my experience, and whether a tool we already had could fix it.</p>
+    <dl class="facts">
+      <div><dt>Member feedback</dt><dd>I looked for patterns in end-of-year one-on-ones with <span class="nb">16–18</span> members across every department.</dd></div>
+      <div><dt>An existing tool</dt><dd>I asked Notion AI three questions a new Marketing member might have.</dd></div>
+      <div><dt>Documents</dt><dd>I reviewed onboarding documents from four of the five teams.</dd></div>
+    </dl>
+    <p>The one-on-ones were general feedback conversations, not interviews about this product. Still, the same problems came up beyond Marketing: too little onboarding, information that was hard to find, and not knowing what to do or when.</p>
+    <div class="notes-board">
+      <div class="pile-a">
+        <h3>Too little onboarding</h3>
+        <ul><li>when they first started, would’ve helped to have a little more onboarding</li><li>more in depth overview of what DubHacks looks like for newbies</li><li>not prepared enough for their tasks</li></ul>
+      </div>
+      <div class="pile-b">
+        <h3>Information that was hard to find</h3>
+        <ul><li>initially didn’t know how things were and how to find things</li><li>wasn’t familiar with Notion so it would be better to get onboarded</li><li>more structure and documentation</li></ul>
+      </div>
+      <div class="pile-c">
+        <h3>Not knowing what to do or when</h3>
+        <ul><li>struggled in terms of when to work on what</li><li>more clarity on what they’re supposed to do</li><li>could have improved having a master page of timelines</li></ul>
+      </div>
+    </div>
+    <p class="cap">A few of my notes from the one-on-ones, sorted by problem.</p>
+
+    <table class="pairs">
+      <thead><tr><th scope="col">What I learned</th><th scope="col">What it led to</th></tr></thead>
+      <tbody>
+        <tr><td>Finding an answer meant knowing which page to open and which words to search</td><td>Guided steps that start with the basics, so nobody has to know what to ask</td></tr>
+        <tr><td>Members were unsure what they were responsible for, and when</td><td>Steps for each team on what it does, what to start with, and who to ask</td></tr>
+        <tr><td>Notion AI found useful pages, but it was often high-level, and I couldn’t tell what it had missed</td><td>Dub-E shows its sources and says when it doesn’t know</td></tr>
+        <tr><td>Documents mixed current plans with last year’s notes</td><td>Every section is labeled with its status and source</td></tr>
+      </tbody>
+    </table>
+
+    <div class="aha"><h3 class="sub">What changed my mind</h3><p>I first thought the information already existed and only needed to be easier to find. Then my sister, who knows nothing about DubHacks, asked an early version how often to post on social media. Nobody had ever written that down. The problem was both finding information and never recording it.</p></div>
   </section>
 
-  <section>
-    <h2>What it does</h2>
-    <p>Dub-E asks new members which team they’re on, then goes through a short introduction with them, one step at a time.</p>
-    <figure class="shot">
-    <picture><source media="(max-width: 600px)" srcset="dub-e-step-phone.webp" width="1200" height="890"><img src="dub-e-step.webp" width="1512" height="912" loading="lazy" alt="Step 1 of 7. The title says Welcome to DubHacks, with a short introduction and buttons for next and back."></picture>
-  </figure>
-    <p class="then">They can ask questions along the way, and open “Where this comes from” to check the sources behind an answer.</p>
-    <figure class="shot">
-    <picture><source media="(max-width: 600px)" srcset="dub-e-ask-phone.webp" width="900" height="1957"><img class="tall" src="dub-e-ask.webp" width="1512" height="912" loading="lazy" alt="Someone asks, who do I ask for help? Dub-E says to start with your team lead, and lists the two guides the answer came from."></picture>
-  </figure>
-  </section>
+  <section id="solution">
+    <p class="kick">The solution</p>
+    <h2>Learn the basics, then ask anything</h2>
+    <p>Dub-E is a paper laptop who guides new members through four parts: pick a team, read seven short steps, pass a five-question check, then ask anything. Someone with one quick question can skip straight to the chat.</p>
 
-  <section>
-    <h2>Decisions so far</h2>
-    <p>I started with Marketing only, because one team done well is more useful than five half-finished ones.</p>
-    <p>Every new member sees the same approved introduction. The AI only answers questions or explains a step again, so nobody gets a different version of the basics.</p>
-  </section>
+    <ol class="flow">
+      <li>
+        <div><h3>Pick a team</h3><p>Marketing and Logistics can be picked today.</p></div>
+        <picture><img src="dub-e-flow-team.webp" width="1040" height="888" loading="lazy" alt="Dub-E, a smiling paper laptop, asks which team you’re on. Marketing and Logistics can be picked, and three more teams say Coming soon."></picture>
+      </li>
+      <li>
+        <div><h3>Read seven short steps</h3><p>They cover what your team does, what to start with, and who to ask.</p></div>
+        <picture><img src="dub-e-flow-step.webp" width="1040" height="888" loading="lazy" alt="Step 2 of 7, titled When we meet, with three short sections, a Got it, next button, and a Back link."></picture>
+      </li>
+      <li>
+        <div><h3>Pass a five-question check</h3><p>It reinforces the steps.</p></div>
+        <picture><img src="dub-e-flow-check.webp" width="1040" height="888" loading="lazy" alt="Question 3 of 5 asks why you should be proactive when things are calm, with three answers to pick from."></picture>
+      </li>
+      <li>
+        <div><h3>Ask anything</h3><p>Open “Where this comes from” to see the sources.</p></div>
+        <picture><source media="(max-width: 600px)" srcset="dub-e-ask-phone.webp" width="900" height="1957"><img class="tall" src="dub-e-flow-ask.webp" width="1040" height="888" loading="lazy" alt="Someone asks who to go to for help. Dub-E answers in a speech bubble, with two sources listed under Where this comes from."></picture>
+      </li>
+    </ol>
+    <p class="cap">Sample content shown.</p>
 
-  <section>
-    <h2>Privacy and data access</h2>
+    <h3 class="sub">Why this solution</h3>
+    <p>New members don’t always know what to ask, so a chatbot alone wasn’t enough. Dub-E teaches the basics first, then takes questions. The biggest risk was someone trusting a wrong answer, so onboarding uses approved wording that’s the same for everyone, and AI only answers questions. Members can open “Where this comes from” to see the sources.</p>
+    <h3 class="sub">What I changed after using it</h3>
+    <p>My first plan let people ask questions in the middle of a step. In practice, the steps, buttons, and chat box on one screen were confusing. Now it shows one thing at a time, and the chat opens after the quick check.</p>
+    <div class="swap chat">
+      <figure class="was">
+        <div class="scr"><img src="dub-e-chat-before.webp" width="1040" height="888" loading="lazy" alt="An onboarding step with its text, two buttons, and a chat box all on one screen."><i class="mark" style="left:1.6%;top:72.5%;width:96.8%;height:21.5%"></i></div>
+        <figcaption><b>Before</b> <span>Everything shares one screen.</span></figcaption>
+      </figure>
+      <div class="remark" aria-hidden="true"><div class="by"><img src="shinaya-comment.webp" width="30" height="30" alt="">Shinaya</div><p>The steps, buttons, and chat box on one screen are confusing.</p></div>
+      <figure class="new">
+        <div class="scr"><img src="dub-e-chat-after.webp" width="1040" height="888" loading="lazy" alt="The same step with only its text, a Got it, next button, and a Back link."></div>
+        <figcaption><b>After</b> <span>One thing at a time.</span></figcaption>
+      </figure>
+      <button type="button" class="again" aria-label="Play again" title="Play again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.2A6.2 6.2 0 1 0 16.2 11"/><path d="M15.9 3.6v3.9H12"/></svg></button>
+    </div>
+    <p class="cap">Sample content shown.</p>
+
+    <h3 class="sub">Privacy and data access</h3>
     <p>Everything is left out by default. I review and approve each document before Dub-E can use it, and restricted files stay outside the app completely. Plans that aren’t confirmed stay out too.</p>
     <p>Chats aren’t saved, because that would mean storing who asked what. I also chose a paid AI service over a free one that might use our data to improve its products.</p>
+
+    <h3 class="sub">What I prioritized</h3>
+    <dl class="order">
+      <div class="must"><dt>Must have</dt><dd>Guided steps, answers from approved documents, visible sources <span>They help people start and trust the answers.</span></dd></div>
+      <div class="should"><dt>Should have</dt><dd>Quick check, a second team (Logistics) <span>They reinforce the steps and show the idea works beyond Marketing.</span></dd></div>
+      <div class="could"><dt>Could have</dt><dd>A shared timeline from the directors, links to Notion pages <span>Members asked for clearer timing, but the basics had to work first.</span></dd></div>
+      <div class="wont"><dt>Won’t have yet</dt><dd>All five teams, public access, saved chats <span>One tested team beats five unfinished ones, and the documents are for members only.</span></dd></div>
+    </dl>
+    <p>The biggest trade-off is that recruiters can’t try it themselves.</p>
   </section>
 
-  <section>
-    <h2>Testing</h2>
-    <p>Before I built the chatbot, I wrote 20 test questions, the answers I expected, and what would count as a failure. The Marketing version got all 20 right in three rounds. I graded those myself, so the real test is putting it in front of people.</p>
-    <p>Trying it out also showed me what to fix. The first introduction felt robotic, so I rewrote it. The chatbot also told someone who had finished onboarding that they hadn’t started, so now it knows which steps are done.</p>
+  <section id="impact">
+    <p class="kick">Impact and metrics</p>
+    <h2>What’s been tested so far</h2>
+    <h3 class="sub">Main metric (target)</h3>
+    <p>At least 80% of the tasks testers do with Dub-E are correct. It shows whether a new member can find the right answer and use it.</p>
+    <h3 class="sub">Supporting metrics (targets)</h3>
+    <dl class="facts">
+      <div><dt>Versus Notion</dt><dd>As many or more tasks correct, in less time.</dd></div>
+      <div><dt>Readiness</dt><dd>Testers rate how ready they feel at 4 out of 5 or higher.</dd></div>
+      <div><dt>Trust</dt><dd>Dub-E never invents an assignment, a deadline, or a promise.</dd></div>
+    </dl>
+    <h3 class="sub">Results so far</h3>
+    <p>An earlier, Marketing-only version answered all 20 test questions correctly in three separate rounds, 60 answers in total, with no critical failures. The expected answers were set before the chatbot was built. I graded them myself, and Dub-E has changed since, so the current version needs a new test.</p>
+    <h3 class="sub">Expected impact</h3>
+    <p>New members would find basic answers on their own, and returning members and directors would answer fewer repeat questions. The goal isn’t to replace talking to people. This hasn’t been measured yet.</p>
   </section>
 
-  <section>
-    <h2>Where it stands</h2>
-    <p>The Marketing version works. I’m adding Logistics now, then Tech, Design, and Sponsorship. In January, I plan to test it with 5 to 8 DubHacks members and compare it with searching Notion. I’ll share what I learn here.</p>
+  <section id="learnings">
+    <p class="kick">Learnings and next steps</p>
+    <h2>Only as good as what’s written down</h2>
+    <h3 class="sub">What I learned</h3>
+    <p>An AI assistant is only as good as what’s written down. Some weak answers came from missing content, so better documents mattered as much as better instructions.</p>
+    <p>I also learned to undo things: a wider, two-column layout fit more on the screen but was harder to read, so I went back.</p>
+    <div class="swap layout">
+      <figure class="was">
+        <div class="scr"><img src="dub-e-layout-before.webp" width="1400" height="888" loading="lazy" alt="A step spread across two uneven columns, with the picture above the second one."><i class="mark" style="left:1%;top:47%;width:98%;height:29%"></i></div>
+        <figcaption><b>Before</b> <span>Two columns fit more.</span></figcaption>
+      </figure>
+      <div class="remark" aria-hidden="true"><div class="by"><img src="shinaya-comment.webp" width="30" height="30" alt="">Shinaya</div><p>This fits more on the screen, but it’s harder to read.</p></div>
+      <figure class="new">
+        <div class="scr"><img src="dub-e-layout-after.webp" width="1400" height="888" loading="lazy" alt="The same step in one column, with the picture on the right."></div>
+        <figcaption><b>After</b> <span>One column is easier to read.</span></figcaption>
+      </figure>
+      <button type="button" class="again" aria-label="Play again" title="Play again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.2A6.2 6.2 0 1 0 16.2 11"/><path d="M15.9 3.6v3.9H12"/></svg></button>
+    </div>
+    <p class="cap">Sample content shown.</p>
+    <h3 class="sub">What I’d change</h3>
+    <p>I’d ask people about onboarding directly before building anything. The one-on-ones showed me which problems kept coming up, but they covered the whole year. Asking new members where they got stuck, and what they did next, would have told me more about what to build first.</p>
+    <h3 class="sub">What’s next</h3>
+    <ol class="next">
+      <li>Retest the current version with the expanded question set</li>
+      <li>Run user testing and compare Dub-E with Notion</li>
+      <li>Fix the problems that two or more testers have</li>
+      <li>Add the remaining three teams, then a shared timeline</li>
+    </ol>
   </section>
 </main>
 
 <script src="menu-v5.js"></script>
 <script src="enter-v1.js"></script>
 <script src="file-v1.js"></script>
+<script src="case-v6.js"></script>
 </body>
 </html>
