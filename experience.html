@@ -8,6 +8,9 @@
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="fonts-v2.css">
 <link rel="stylesheet" href="styles-v121.css">
+<link rel="stylesheet" href="menu-v4.css">
+<link rel="stylesheet" href="type-v1.css">
+<link rel="stylesheet" href="foot-v5.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="page-v7.js"></script>
 </head>
@@ -18,11 +21,10 @@
     <a href="index.html"><span>Home</span></a>
     <a href="projects.html"><span>Projects</span></a>
     <a href="experience.html" aria-current="page"><span>Experience</span></a>
-    <a href="resume.html"><span>Resume</span></a>
+    <a class="wide" href="Shinaya_Hu_Resume.pdf" target="_blank" rel="noopener" title="Opens a PDF"><span>Resume</span></a>
     <a href="about.html"><span>About</span></a>
-    <a href="contact.html"><span>Contact</span></a>
   </div>
-  <button type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M9.2 9.2h.01"/><path d="M14.8 9.2h.01"/><path d="M14.8 14.8h.01"/><path d="M9.2 14.8h.01"/></g></svg></button>
+  <button type="button" aria-expanded="true" aria-label="Menu, you’re on Experience"><span aria-hidden="true">Experience</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
 </nav>
 
 <main>
@@ -116,7 +118,15 @@
   </div>
 </main>
 
-<script src="menu-v5.js"></script>
+<footer class="foot" id="contact">
+  <div class="hey-way"><p><a class="hey-id" href="mailto:shinaya.hu@gmail.com">shinaya.hu@gmail.com</a><button type="button" class="hey-copy" aria-label="Copy email"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path class="back" d="M13 4.5V4a1.5 1.5 0 0 0-1.5-1.5h-7A1.5 1.5 0 0 0 3 4v7a1.5 1.5 0 0 0 1.5 1.5H5"/><path class="check" d="M4.5 10.5l4 4 7-8.5"/></svg><span aria-hidden="true">copied!</span></button></p></div>
+  <div class="hey-way"><p><a class="hey-open" href="https://www.linkedin.com/in/shinayahu" target="_blank" rel="noopener"><span class="hey-id">LinkedIn</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5"/></svg></a></p></div>
+  <div class="hey-way phone"><p><a class="hey-open" href="Shinaya_Hu_Resume.pdf" target="_blank" rel="noopener" title="Opens a PDF"><span class="hey-id">Resume</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5"/></svg></a></p></div>
+  <p class="said" role="status"></p>
+</footer>
+
+<script src="menu-v7.js"></script>
+<script src="foot-v1.js"></script>
 <script src="line-v3.js"></script>
 <script src="enter-v1.js"></script>
 </body>

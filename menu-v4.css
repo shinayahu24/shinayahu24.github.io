@@ -1,0 +1,55 @@
+/* The menu: words in the center that fold into the name of the page you're on when you scroll down (menu-v7.js) */
+.menu .ld-menu { --size: 16px; left: 50%; right: auto; width: max-content; translate: -50% 0; }
+.menu .ld-bar { left: 50%; right: auto; z-index: 4; padding-right: 0; translate: -50% 0; }
+.ld-menu a { color: #59616b; font-size: var(--size); }
+.ld-menu a[aria-current], .ld-menu a:hover, .ld-menu a:focus-visible { color: #1b1f24; }
+.ld-menu.in:has(a:hover) a:not(:hover) span { color: inherit; }
+.ld-menu button, .ld-menu button:focus-visible { rotate: none; transition: border-color 0.25s, box-shadow 0.25s; }
+.ld-menu button { position: relative; right: auto; top: 3px; display: flex; align-items: center; gap: 8px; width: auto; height: 38px; padding: 0 14px 0 17px; border: 1px solid #dfe3e8; border-radius: 99px; background: #fff; color: #59616b; font: 450 var(--size)/1 "Hanken Grotesk", system-ui, sans-serif; }
+.ld-menu button span { color: transparent; }
+.ld-menu button svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ld-menu button::before { content: none; }
+.ld-menu.in button { pointer-events: none; }
+/* A soft white fade keeps the words readable while they fold, and when they open over a page */
+.ld-menu::before { left: 50%; right: auto; top: -18px; width: min(900px, 100vw); translate: -50% 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); }
+.ld-menu.in::before { opacity: 0; }
+.ld-menu.in.down::before, .ld-menu.down.busy::before { opacity: 1; }
+.ld-menu:not(.in)::before { transition: opacity 0.2s; }
+.file { z-index: 21; transition: border-color 0.25s, color 0.25s, top 0.45s cubic-bezier(0.25, 0.85, 0.25, 1); }
+@media (max-width: 760px) {
+  /* Four words on a phone. Resume moves to the footer, unless you're on it */
+  .menu .ld-menu { --size: clamp(14px, 4.1vw, 16px); }
+  .ld-menu a { padding: 11px clamp(7px, 2.6vw, 14px) 12px; }
+  .ld-menu a.wide:not([aria-current]) { display: none; }
+  .menu .ld-menu:has(a.wide[aria-current]) { --size: clamp(11.5px, 3.6vw, 16px); }
+  .ld-menu::before { top: -12px; -webkit-mask-image: none; mask-image: none; }
+}
+/* A project's tab sits under the words when there isn't room beside them, and moves up when they fold */
+@media (max-width: 1200px) {
+  .ld-menu:has(~ .file)::before { height: 136px; }
+  .menu .file { top: 66px; }
+  .menu.scrolled .ld-menu:not(.in) ~ .file { top: 21px; }
+  .menu .file ~ main { margin-top: 64px; }
+}
+@media (max-width: 760px) {
+  .menu .file ~ main { margin-top: 48px; }
+  .menu .file { left: 14px; }
+  .menu.scrolled .ld-menu:not(.in) ~ .file { top: 15px; }
+  /* and folds down to its X, so the page name has the center to itself */
+  .file { gap: 0; padding-left: 13px; transition: border-color 0.25s, color 0.25s, top 0.45s cubic-bezier(0.25, 0.85, 0.25, 1), padding 0.45s cubic-bezier(0.25, 0.85, 0.25, 1); }
+  .file > span { max-width: 270px; padding-right: 10px; transition: max-width 0.45s cubic-bezier(0.25, 0.85, 0.25, 1), opacity 0.25s, padding 0.45s; }
+  .menu.scrolled .ld-menu:not(.in) ~ .file { padding-left: 7px; }
+  .menu.scrolled .ld-menu:not(.in) ~ .file > span { max-width: 0; padding-right: 0; opacity: 0; }
+}
+/* About: the photos circle a little lower, so they never pass behind the words */
+@media (min-width: 761px) { .menu .orbit .sky { top: 56px; height: calc(100dvh - 56px); overflow-x: clip; overflow-y: visible; } }
+@media (min-width: 761px) and (max-height: 680px) { .menu .orbit .sky { top: 78px; height: calc(100dvh - 78px); } }
+@media (prefers-reduced-motion: reduce) { .file, .file > span { transition: none; } }
+/* Scrolled down, the page fades out just before it reaches the folded word */
+.ld-menu.down::before { width: 100vw; height: 88px; background: linear-gradient(#fff 58%, rgba(255, 255, 255, 0.82) 74%, transparent); opacity: 1; -webkit-mask-image: none; mask-image: none; }
+.ld-menu.down:not(.in)::before { opacity: 1; }
+@media (max-width: 1200px) { .ld-menu.down:has(~ .file)::before { height: 88px; } .ld-menu.in.down:has(~ .file)::before { height: 136px; } }
+/* On short screens, titles keep a little distance from the words */
+.menu body:has(> .ld-menu):not(.hello):not(:has(.orbit)):not(.land) { padding-top: clamp(80px, 11vh, 96px); }
+/* Front page: a word takes its story's color when you point at it */
+.land .ld-menu a:hover, .land .ld-menu a:focus-visible { color: var(--c, #1b1f24); }
