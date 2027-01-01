@@ -1,0 +1,4 @@
+/* Front page: the small box my cursor draws around my name (home-v21.js) */
+.nb { position: fixed; z-index: 25; border: 1.5px solid #4fa6db; pointer-events: none; }
+.nb i { position: absolute; width: 9px; height: 9px; margin: -5.5px; border: 1.5px solid #4fa6db; background: #fff; }
+.nb i:nth-child(1) { left: 0; top: 0; } .nb i:nth-child(2) { left: 100%; top: 0; } .nb i:nth-child(3) { left: 0; top: 100%; } .nb i:nth-child(4) { left: 100%; top: 100%; }
